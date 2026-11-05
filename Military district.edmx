@@ -1,0 +1,779 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Awards">
+          <Key>
+            <PropertyRef Name="AwardID" />
+          </Key>
+          <Property Name="AwardID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AwardName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="CombatOperations">
+          <Key>
+            <PropertyRef Name="OperationID" />
+          </Key>
+          <Property Name="OperationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OperationName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Companies">
+          <Key>
+            <PropertyRef Name="CompanyID" />
+          </Key>
+          <Property Name="CompanyID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UnitID" Type="int" Nullable="false" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="LocationID" />
+          </Key>
+          <Property Name="LocationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Country" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Area" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MilitaryUnits">
+          <Key>
+            <PropertyRef Name="UnitID" />
+          </Key>
+          <Property Name="UnitID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UnitNumber" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="LocationID" Type="int" Nullable="false" />
+          <Property Name="TroopTypeID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Personnel">
+          <Key>
+            <PropertyRef Name="ServicemanID" />
+          </Key>
+          <Property Name="ServicemanID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CompanyID" Type="int" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Position" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="BirthDate" Type="date" Nullable="false" />
+          <Property Name="EnlistmentDate" Type="date" Nullable="false" />
+          <Property Name="RankID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PersonnelAwards">
+          <Key>
+            <PropertyRef Name="PersonnelAwardID" />
+          </Key>
+          <Property Name="PersonnelAwardID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServicemanID" Type="int" Nullable="false" />
+          <Property Name="AwardID" Type="int" Nullable="false" />
+          <Property Name="AwardDate" Type="date" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PersonnelCombatParticipation">
+          <Key>
+            <PropertyRef Name="ParticipationID" />
+          </Key>
+          <Property Name="ParticipationID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServicemanID" Type="int" Nullable="false" />
+          <Property Name="OperationID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RankHistory">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Name="HistoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServicemanID" Type="int" Nullable="false" />
+          <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="Position" Type="nvarchar" MaxLength="100" />
+          <Property Name="ChangeType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="OrderNumber" Type="nvarchar" MaxLength="30" />
+          <Property Name="ChangeDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Ranks">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RankName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TroopTypes">
+          <Key>
+            <PropertyRef Name="TroopTypeID" />
+          </Key>
+          <Property Name="TroopTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TroopTypeName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Companies_MilitaryUnits">
+          <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Companies" Type="Self.Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MilitaryUnits">
+              <PropertyRef Name="UnitID" />
+            </Principal>
+            <Dependent Role="Companies">
+              <PropertyRef Name="UnitID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MilitaryUnits_Location">
+          <End Role="Locations" Type="Self.Locations" Multiplicity="1" />
+          <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="LocationID" />
+            </Principal>
+            <Dependent Role="MilitaryUnits">
+              <PropertyRef Name="LocationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MilitaryUnits_TroopType">
+          <End Role="TroopTypes" Type="Self.TroopTypes" Multiplicity="1" />
+          <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TroopTypes">
+              <PropertyRef Name="TroopTypeID" />
+            </Principal>
+            <Dependent Role="MilitaryUnits">
+              <PropertyRef Name="TroopTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Personnel_Companies">
+          <End Role="Companies" Type="Self.Companies" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Companies">
+              <PropertyRef Name="CompanyID" />
+            </Principal>
+            <Dependent Role="Personnel">
+              <PropertyRef Name="CompanyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Personnel_Ranks">
+          <End Role="Ranks" Type="Self.Ranks" Multiplicity="1" />
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ranks">
+              <PropertyRef Name="RankID" />
+            </Principal>
+            <Dependent Role="Personnel">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelAwards_Award">
+          <End Role="Awards" Type="Self.Awards" Multiplicity="1" />
+          <End Role="PersonnelAwards" Type="Self.PersonnelAwards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Awards">
+              <PropertyRef Name="AwardID" />
+            </Principal>
+            <Dependent Role="PersonnelAwards">
+              <PropertyRef Name="AwardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelAwards_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PersonnelAwards" Type="Self.PersonnelAwards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="PersonnelAwards">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelCombat_Operation">
+          <End Role="CombatOperations" Type="Self.CombatOperations" Multiplicity="1" />
+          <End Role="PersonnelCombatParticipation" Type="Self.PersonnelCombatParticipation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CombatOperations">
+              <PropertyRef Name="OperationID" />
+            </Principal>
+            <Dependent Role="PersonnelCombatParticipation">
+              <PropertyRef Name="OperationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelCombat_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PersonnelCombatParticipation" Type="Self.PersonnelCombatParticipation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="PersonnelCombatParticipation">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RankHistory_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="RankHistory" Type="Self.RankHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="RankHistory">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RankHistory_Ranks">
+          <End Role="Ranks" Type="Self.Ranks" Multiplicity="1" />
+          <End Role="RankHistory" Type="Self.RankHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ranks">
+              <PropertyRef Name="RankID" />
+            </Principal>
+            <Dependent Role="RankHistory">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ModelContainer">
+          <EntitySet Name="Awards" EntityType="Self.Awards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CombatOperations" EntityType="Self.CombatOperations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Companies" EntityType="Self.Companies" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Locations" EntityType="Self.Locations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MilitaryUnits" EntityType="Self.MilitaryUnits" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Personnel" EntityType="Self.Personnel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PersonnelAwards" EntityType="Self.PersonnelAwards" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PersonnelCombatParticipation" EntityType="Self.PersonnelCombatParticipation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RankHistory" EntityType="Self.RankHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ranks" EntityType="Self.Ranks" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TroopTypes" EntityType="Self.TroopTypes" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Companies_MilitaryUnits" Association="Self.FK_Companies_MilitaryUnits">
+            <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
+            <End Role="Companies" EntitySet="Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MilitaryUnits_Location" Association="Self.FK_MilitaryUnits_Location">
+            <End Role="Locations" EntitySet="Locations" />
+            <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MilitaryUnits_TroopType" Association="Self.FK_MilitaryUnits_TroopType">
+            <End Role="TroopTypes" EntitySet="TroopTypes" />
+            <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Personnel_Companies" Association="Self.FK_Personnel_Companies">
+            <End Role="Companies" EntitySet="Companies" />
+            <End Role="Personnel" EntitySet="Personnel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Personnel_Ranks" Association="Self.FK_Personnel_Ranks">
+            <End Role="Ranks" EntitySet="Ranks" />
+            <End Role="Personnel" EntitySet="Personnel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelAwards_Award" Association="Self.FK_PersonnelAwards_Award">
+            <End Role="Awards" EntitySet="Awards" />
+            <End Role="PersonnelAwards" EntitySet="PersonnelAwards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelAwards_Personnel" Association="Self.FK_PersonnelAwards_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="PersonnelAwards" EntitySet="PersonnelAwards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelCombat_Operation" Association="Self.FK_PersonnelCombat_Operation">
+            <End Role="CombatOperations" EntitySet="CombatOperations" />
+            <End Role="PersonnelCombatParticipation" EntitySet="PersonnelCombatParticipation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelCombat_Personnel" Association="Self.FK_PersonnelCombat_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="PersonnelCombatParticipation" EntitySet="PersonnelCombatParticipation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RankHistory_Personnel" Association="Self.FK_RankHistory_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="RankHistory" EntitySet="RankHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RankHistory_Ranks" Association="Self.FK_RankHistory_Ranks">
+            <End Role="Ranks" EntitySet="Ranks" />
+            <End Role="RankHistory" EntitySet="RankHistory" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Awards">
+          <Key>
+            <PropertyRef Name="AwardID" />
+          </Key>
+          <Property Name="AwardID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AwardName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PersonnelAwards" Relationship="Self.FK_PersonnelAwards_Award" FromRole="Awards" ToRole="PersonnelAwards" />
+        </EntityType>
+        <EntityType Name="CombatOperations">
+          <Key>
+            <PropertyRef Name="OperationID" />
+          </Key>
+          <Property Name="OperationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OperationName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PersonnelCombatParticipation" Relationship="Self.FK_PersonnelCombat_Operation" FromRole="CombatOperations" ToRole="PersonnelCombatParticipation" />
+        </EntityType>
+        <EntityType Name="Companies">
+          <Key>
+            <PropertyRef Name="CompanyID" />
+          </Key>
+          <Property Name="CompanyID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UnitID" Type="Int32" Nullable="false" />
+          <Property Name="CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="MilitaryUnits" Relationship="Self.FK_Companies_MilitaryUnits" FromRole="Companies" ToRole="MilitaryUnits" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK_Personnel_Companies" FromRole="Companies" ToRole="Personnel" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="LocationID" />
+          </Key>
+          <Property Name="LocationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Country" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Area" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="MilitaryUnits" Relationship="Self.FK_MilitaryUnits_Location" FromRole="Locations" ToRole="MilitaryUnits" />
+        </EntityType>
+        <EntityType Name="MilitaryUnits">
+          <Key>
+            <PropertyRef Name="UnitID" />
+          </Key>
+          <Property Name="UnitID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UnitNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LocationID" Type="Int32" Nullable="false" />
+          <Property Name="TroopTypeID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Companies" Relationship="Self.FK_Companies_MilitaryUnits" FromRole="MilitaryUnits" ToRole="Companies" />
+          <NavigationProperty Name="Locations" Relationship="Self.FK_MilitaryUnits_Location" FromRole="MilitaryUnits" ToRole="Locations" />
+          <NavigationProperty Name="TroopTypes" Relationship="Self.FK_MilitaryUnits_TroopType" FromRole="MilitaryUnits" ToRole="TroopTypes" />
+        </EntityType>
+        <EntityType Name="Personnel">
+          <Key>
+            <PropertyRef Name="ServicemanID" />
+          </Key>
+          <Property Name="ServicemanID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CompanyID" Type="Int32" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MiddleName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BirthDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="EnlistmentDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Companies" Relationship="Self.FK_Personnel_Companies" FromRole="Personnel" ToRole="Companies" />
+          <NavigationProperty Name="Ranks" Relationship="Self.FK_Personnel_Ranks" FromRole="Personnel" ToRole="Ranks" />
+          <NavigationProperty Name="PersonnelAwards" Relationship="Self.FK_PersonnelAwards_Personnel" FromRole="Personnel" ToRole="PersonnelAwards" />
+          <NavigationProperty Name="PersonnelCombatParticipation" Relationship="Self.FK_PersonnelCombat_Personnel" FromRole="Personnel" ToRole="PersonnelCombatParticipation" />
+          <NavigationProperty Name="RankHistory" Relationship="Self.FK_RankHistory_Personnel" FromRole="Personnel" ToRole="RankHistory" />
+        </EntityType>
+        <EntityType Name="PersonnelAwards">
+          <Key>
+            <PropertyRef Name="PersonnelAwardID" />
+          </Key>
+          <Property Name="PersonnelAwardID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServicemanID" Type="Int32" Nullable="false" />
+          <Property Name="AwardID" Type="Int32" Nullable="false" />
+          <Property Name="AwardDate" Type="DateTime" Precision="0" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Awards" Relationship="Self.FK_PersonnelAwards_Award" FromRole="PersonnelAwards" ToRole="Awards" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK_PersonnelAwards_Personnel" FromRole="PersonnelAwards" ToRole="Personnel" />
+        </EntityType>
+        <EntityType Name="PersonnelCombatParticipation">
+          <Key>
+            <PropertyRef Name="ParticipationID" />
+          </Key>
+          <Property Name="ParticipationID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServicemanID" Type="Int32" Nullable="false" />
+          <Property Name="OperationID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CombatOperations" Relationship="Self.FK_PersonnelCombat_Operation" FromRole="PersonnelCombatParticipation" ToRole="CombatOperations" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK_PersonnelCombat_Personnel" FromRole="PersonnelCombatParticipation" ToRole="Personnel" />
+        </EntityType>
+        <EntityType Name="RankHistory">
+          <Key>
+            <PropertyRef Name="HistoryID" />
+          </Key>
+          <Property Name="HistoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServicemanID" Type="Int32" Nullable="false" />
+          <Property Name="RankID" Type="Int32" Nullable="false" />
+          <Property Name="Position" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="OrderNumber" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK_RankHistory_Personnel" FromRole="RankHistory" ToRole="Personnel" />
+          <NavigationProperty Name="Ranks" Relationship="Self.FK_RankHistory_Ranks" FromRole="RankHistory" ToRole="Ranks" />
+        </EntityType>
+        <EntityType Name="Ranks">
+          <Key>
+            <PropertyRef Name="RankID" />
+          </Key>
+          <Property Name="RankID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RankName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Personnel" Relationship="Self.FK_Personnel_Ranks" FromRole="Ranks" ToRole="Personnel" />
+          <NavigationProperty Name="RankHistory" Relationship="Self.FK_RankHistory_Ranks" FromRole="Ranks" ToRole="RankHistory" />
+        </EntityType>
+        <EntityType Name="TroopTypes">
+          <Key>
+            <PropertyRef Name="TroopTypeID" />
+          </Key>
+          <Property Name="TroopTypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TroopTypeName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="MilitaryUnits" Relationship="Self.FK_MilitaryUnits_TroopType" FromRole="TroopTypes" ToRole="MilitaryUnits" />
+        </EntityType>
+        <Association Name="FK_PersonnelAwards_Award">
+          <End Role="Awards" Type="Self.Awards" Multiplicity="1" />
+          <End Role="PersonnelAwards" Type="Self.PersonnelAwards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Awards">
+              <PropertyRef Name="AwardID" />
+            </Principal>
+            <Dependent Role="PersonnelAwards">
+              <PropertyRef Name="AwardID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelCombat_Operation">
+          <End Role="CombatOperations" Type="Self.CombatOperations" Multiplicity="1" />
+          <End Role="PersonnelCombatParticipation" Type="Self.PersonnelCombatParticipation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CombatOperations">
+              <PropertyRef Name="OperationID" />
+            </Principal>
+            <Dependent Role="PersonnelCombatParticipation">
+              <PropertyRef Name="OperationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Companies_MilitaryUnits">
+          <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Companies" Type="Self.Companies" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MilitaryUnits">
+              <PropertyRef Name="UnitID" />
+            </Principal>
+            <Dependent Role="Companies">
+              <PropertyRef Name="UnitID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Personnel_Companies">
+          <End Role="Companies" Type="Self.Companies" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Companies">
+              <PropertyRef Name="CompanyID" />
+            </Principal>
+            <Dependent Role="Personnel">
+              <PropertyRef Name="CompanyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MilitaryUnits_Location">
+          <End Role="Locations" Type="Self.Locations" Multiplicity="1" />
+          <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="LocationID" />
+            </Principal>
+            <Dependent Role="MilitaryUnits">
+              <PropertyRef Name="LocationID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_MilitaryUnits_TroopType">
+          <End Role="TroopTypes" Type="Self.TroopTypes" Multiplicity="1" />
+          <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TroopTypes">
+              <PropertyRef Name="TroopTypeID" />
+            </Principal>
+            <Dependent Role="MilitaryUnits">
+              <PropertyRef Name="TroopTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Personnel_Ranks">
+          <End Role="Ranks" Type="Self.Ranks" Multiplicity="1" />
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ranks">
+              <PropertyRef Name="RankID" />
+            </Principal>
+            <Dependent Role="Personnel">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelAwards_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PersonnelAwards" Type="Self.PersonnelAwards" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="PersonnelAwards">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PersonnelCombat_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PersonnelCombatParticipation" Type="Self.PersonnelCombatParticipation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="PersonnelCombatParticipation">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RankHistory_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="RankHistory" Type="Self.RankHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="RankHistory">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RankHistory_Ranks">
+          <End Role="Ranks" Type="Self.Ranks" Multiplicity="1" />
+          <End Role="RankHistory" Type="Self.RankHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Ranks">
+              <PropertyRef Name="RankID" />
+            </Principal>
+            <Dependent Role="RankHistory">
+              <PropertyRef Name="RankID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Military_districtEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Awards" EntityType="Self.Awards" />
+          <EntitySet Name="CombatOperations" EntityType="Self.CombatOperations" />
+          <EntitySet Name="Companies" EntityType="Self.Companies" />
+          <EntitySet Name="Locations" EntityType="Self.Locations" />
+          <EntitySet Name="MilitaryUnits" EntityType="Self.MilitaryUnits" />
+          <EntitySet Name="Personnel" EntityType="Self.Personnel" />
+          <EntitySet Name="PersonnelAwards" EntityType="Self.PersonnelAwards" />
+          <EntitySet Name="PersonnelCombatParticipation" EntityType="Self.PersonnelCombatParticipation" />
+          <EntitySet Name="RankHistory" EntityType="Self.RankHistory" />
+          <EntitySet Name="Ranks" EntityType="Self.Ranks" />
+          <EntitySet Name="TroopTypes" EntityType="Self.TroopTypes" />
+          <AssociationSet Name="FK_PersonnelAwards_Award" Association="Self.FK_PersonnelAwards_Award">
+            <End Role="Awards" EntitySet="Awards" />
+            <End Role="PersonnelAwards" EntitySet="PersonnelAwards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelCombat_Operation" Association="Self.FK_PersonnelCombat_Operation">
+            <End Role="CombatOperations" EntitySet="CombatOperations" />
+            <End Role="PersonnelCombatParticipation" EntitySet="PersonnelCombatParticipation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Companies_MilitaryUnits" Association="Self.FK_Companies_MilitaryUnits">
+            <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
+            <End Role="Companies" EntitySet="Companies" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Personnel_Companies" Association="Self.FK_Personnel_Companies">
+            <End Role="Companies" EntitySet="Companies" />
+            <End Role="Personnel" EntitySet="Personnel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MilitaryUnits_Location" Association="Self.FK_MilitaryUnits_Location">
+            <End Role="Locations" EntitySet="Locations" />
+            <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_MilitaryUnits_TroopType" Association="Self.FK_MilitaryUnits_TroopType">
+            <End Role="TroopTypes" EntitySet="TroopTypes" />
+            <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Personnel_Ranks" Association="Self.FK_Personnel_Ranks">
+            <End Role="Ranks" EntitySet="Ranks" />
+            <End Role="Personnel" EntitySet="Personnel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelAwards_Personnel" Association="Self.FK_PersonnelAwards_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="PersonnelAwards" EntitySet="PersonnelAwards" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PersonnelCombat_Personnel" Association="Self.FK_PersonnelCombat_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="PersonnelCombatParticipation" EntitySet="PersonnelCombatParticipation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RankHistory_Personnel" Association="Self.FK_RankHistory_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="RankHistory" EntitySet="RankHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RankHistory_Ranks" Association="Self.FK_RankHistory_Ranks">
+            <End Role="Ranks" EntitySet="Ranks" />
+            <End Role="RankHistory" EntitySet="RankHistory" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ModelContainer" CdmEntityContainer="Military_districtEntities">
+          <EntitySetMapping Name="Awards">
+            <EntityTypeMapping TypeName="Model.Awards">
+              <MappingFragment StoreEntitySet="Awards">
+                <ScalarProperty Name="AwardID" ColumnName="AwardID" />
+                <ScalarProperty Name="AwardName" ColumnName="AwardName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CombatOperations">
+            <EntityTypeMapping TypeName="Model.CombatOperations">
+              <MappingFragment StoreEntitySet="CombatOperations">
+                <ScalarProperty Name="OperationID" ColumnName="OperationID" />
+                <ScalarProperty Name="OperationName" ColumnName="OperationName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Companies">
+            <EntityTypeMapping TypeName="Model.Companies">
+              <MappingFragment StoreEntitySet="Companies">
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locations">
+            <EntityTypeMapping TypeName="Model.Locations">
+              <MappingFragment StoreEntitySet="Locations">
+                <ScalarProperty Name="LocationID" ColumnName="LocationID" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MilitaryUnits">
+            <EntityTypeMapping TypeName="Model.MilitaryUnits">
+              <MappingFragment StoreEntitySet="MilitaryUnits">
+                <ScalarProperty Name="UnitID" ColumnName="UnitID" />
+                <ScalarProperty Name="UnitNumber" ColumnName="UnitNumber" />
+                <ScalarProperty Name="LocationID" ColumnName="LocationID" />
+                <ScalarProperty Name="TroopTypeID" ColumnName="TroopTypeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Personnel">
+            <EntityTypeMapping TypeName="Model.Personnel">
+              <MappingFragment StoreEntitySet="Personnel">
+                <ScalarProperty Name="ServicemanID" ColumnName="ServicemanID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="EnlistmentDate" ColumnName="EnlistmentDate" />
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PersonnelAwards">
+            <EntityTypeMapping TypeName="Model.PersonnelAwards">
+              <MappingFragment StoreEntitySet="PersonnelAwards">
+                <ScalarProperty Name="PersonnelAwardID" ColumnName="PersonnelAwardID" />
+                <ScalarProperty Name="ServicemanID" ColumnName="ServicemanID" />
+                <ScalarProperty Name="AwardID" ColumnName="AwardID" />
+                <ScalarProperty Name="AwardDate" ColumnName="AwardDate" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PersonnelCombatParticipation">
+            <EntityTypeMapping TypeName="Model.PersonnelCombatParticipation">
+              <MappingFragment StoreEntitySet="PersonnelCombatParticipation">
+                <ScalarProperty Name="ParticipationID" ColumnName="ParticipationID" />
+                <ScalarProperty Name="ServicemanID" ColumnName="ServicemanID" />
+                <ScalarProperty Name="OperationID" ColumnName="OperationID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RankHistory">
+            <EntityTypeMapping TypeName="Model.RankHistory">
+              <MappingFragment StoreEntitySet="RankHistory">
+                <ScalarProperty Name="HistoryID" ColumnName="HistoryID" />
+                <ScalarProperty Name="ServicemanID" ColumnName="ServicemanID" />
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="ChangeType" ColumnName="ChangeType" />
+                <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ranks">
+            <EntityTypeMapping TypeName="Model.Ranks">
+              <MappingFragment StoreEntitySet="Ranks">
+                <ScalarProperty Name="RankID" ColumnName="RankID" />
+                <ScalarProperty Name="RankName" ColumnName="RankName" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TroopTypes">
+            <EntityTypeMapping TypeName="Model.TroopTypes">
+              <MappingFragment StoreEntitySet="TroopTypes">
+                <ScalarProperty Name="TroopTypeID" ColumnName="TroopTypeID" />
+                <ScalarProperty Name="TroopTypeName" ColumnName="TroopTypeName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

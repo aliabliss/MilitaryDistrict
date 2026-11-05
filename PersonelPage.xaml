@@ -1,0 +1,118 @@
+﻿<Page x:Class="MilitaryDistrict.PersonelPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:MilitaryDistrict"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="1000"
+      Title="PersonelPage" FontFamily="Segoe UI">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Верхняя панель -->
+        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Left" Grid.Row="0" Grid.Column="0" Margin="10">
+            <StackPanel Margin="0,0,10,0" Orientation="Vertical" >
+                <TextBlock Text="Поиск" FontSize="14" />
+                <TextBox x:Name="TBox_Search" Width="200" TextChanged="TBox_Search_TextChanged"/>
+            </StackPanel>
+            <ComboBox x:Name="ComboSortField"  Width="130" Height="25" Margin="0,20,10,0" SelectionChanged="ComboSortField_SelectionChanged">
+                <TextBlock><Run Text="Сортировка"/></TextBlock>
+                <TextBlock><Run Text="По фамилии"/></TextBlock>
+                <TextBlock><Run Text="По должности"/></TextBlock>
+                <TextBlock><Run Text="По дате рождения"/></TextBlock>
+                <TextBlock><Run Text="По дате призыва"/></TextBlock>
+            </ComboBox>
+            <StackPanel  Width="150" Height="25" Margin="0,20,0,0">
+                <ComboBox x:Name="ComboFiltr" Width="148" SelectionChanged="ComboFiltr_SelectionChanged">
+                    <TextBlock><Run Text="Все должности"/></TextBlock>
+                    <TextBlock><Run Text="Командир роты"/></TextBlock>
+                    <TextBlock><Run Text="Стрелок"/></TextBlock>
+                    <TextBlock><Run Text="Наводчик"/></TextBlock>
+                    <TextBlock><Run Text="Механик-водитель"/></TextBlock>
+                    <TextBlock><Run Text="Старшина"/></TextBlock>
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+
+        <!-- Кнопка Добавить -->
+        <Button Background="#708f50" Name="Add_Button" Content="Добавить" Width="150" Height="30" Click="Add_Button_Click" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Margin="10"/>
+
+        <!-- Список военнослужащих -->
+        <ListView Name="ServicemanListView" Grid.Row="1" Grid.ColumnSpan="2" FontFamily="Segoe UI" SelectionChanged="ServicemanListView_SelectionChanged" HorizontalContentAlignment="Stretch">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="10">
+                        <Grid VerticalAlignment="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="250"/>
+                                <!-- ФИО и должность -->
+                                <ColumnDefinition Width="250"/>
+                                <!-- Звание и награды -->
+                                <ColumnDefinition Width="*"/>
+                                <!-- История (растягивается) -->
+                                <ColumnDefinition Width="130"/>
+                                <!-- Кнопки -->
+                            </Grid.ColumnDefinitions>
+
+                            <!-- 1. ФИО -->
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="{Binding FullName}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Position}" FontSize="14" Foreground="Gray" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                <TextBlock FontSize="13" Foreground="#555" Margin="0,5,0,0" TextWrapping="Wrap">
+                                    <Run Text="Рота: "/><Run Text="{Binding Companies.CompanyName}"/>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!-- 2. Текущее звание и награды -->
+                            <StackPanel Grid.Column="1" Margin="10,0">
+                                <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="#2C5F8A" Margin="0,0,0,5" TextWrapping="Wrap">
+                                    <Run Text="Звание: "/><Run Text="{Binding Ranks.RankName}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="13" Foreground="#333" TextWrapping="Wrap">
+                                    <Run Text="Награды: "/><Run Text="{Binding AwardsString}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="13" Foreground="#333" Margin="0,2,0,0" TextWrapping="Wrap">
+                                    <Run Text="Боевые действия: "/><Run Text="{Binding CombatString}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="13" Foreground="#333" Margin="0,2,0,0" TextWrapping="Wrap">
+                                    <Run Text="Дата призыва: "/><Run Text="{Binding EnlistmentDate, StringFormat=dd.MM.yyyy}"/>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!-- 3. История службы -->
+                            <StackPanel Grid.Column="2" Margin="10,0">
+                                <TextBlock Text="История службы:" FontSize="12" Foreground="Gray" FontWeight="SemiBold"/>
+                                <!-- Текст теперь будет переноситься, а не обрезаться -->
+                                <ItemsControl ItemsSource="{Binding HistoryStringList}" Margin="5,2,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="12" Margin="0,1" Foreground="#444" TextWrapping="Wrap"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <!-- 4. Кнопки -->
+                            <StackPanel Grid.Column="3" Orientation="Vertical" VerticalAlignment="Center" Margin="10,0,0,0">
+                                <Button Background="#708f50" Width="120" Height="30" Margin="0,0,0,5" Click="Edit_Button_Click" Tag="{Binding}">
+                                    <TextBlock Text="Редактировать" FontSize="13"/>
+                                </Button>
+                                <Button Background="#d9534f" Width="120" Height="30" Click="Delete_Button_Click" Tag="{Binding}">
+                                    <TextBlock Text="Удалить" FontSize="13"/>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
