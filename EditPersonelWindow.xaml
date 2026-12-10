@@ -99,7 +99,6 @@
 
         <Border Grid.Row="9" Grid.ColumnSpan="2" BorderBrush="LightGray" BorderThickness="0,1,0,1" Margin="0,10,0,15"/>
 
-        <!-- НАГРАДЫ -->
         <TextBlock Text="Награды:" Grid.Row="10" VerticalAlignment="Top" Margin="0,10,0,0"/>
         <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,10">
             <ComboBox x:Name="ComboAward" Width="250" DisplayMemberPath="AwardName" SelectedValuePath="AwardID" Margin="0"/>
@@ -107,12 +106,10 @@
         </StackPanel>
 
         <Grid Grid.Row="11" Grid.Column="1">
-            <!-- Увеличили высоту списков наград -->
             <ListBox x:Name="ListAwards" DisplayMemberPath="AwardName" Margin="0,0,0,35"/>
             <Button Content="Удалить выбранную" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="160" Click="RemoveAward_Click" Background="#7A2E2E"/>
         </Grid>
 
-        <!-- ОПЕРАЦИИ -->
         <TextBlock Text="Боевые операции:" Grid.Row="12" VerticalAlignment="Top" Margin="0,10,0,0"/>
         <StackPanel Grid.Row="12" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,10">
             <ComboBox x:Name="ComboCombat" Width="250" DisplayMemberPath="OperationName" SelectedValuePath="OperationID" Margin="0"/>
@@ -120,12 +117,10 @@
         </StackPanel>
 
         <Grid Grid.Row="13" Grid.Column="1">
-            <!-- Увеличили высоту списков операций -->
             <ListBox x:Name="ListCombat" DisplayMemberPath="OperationName" Margin="0,0,0,35"/>
             <Button Content="Удалить выбранную" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="160" Click="RemoveCombat_Click" Background="#7A2E2E"/>
         </Grid>
 
-        <!-- КНОПКИ ВНИЗУ -->
         <StackPanel Grid.Row="14" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,20,0,0">
             <Button Content="Сохранить" Width="140" Click="Save_Click" Background="#5C6B3C" Margin="0,0,15,0"/>
             <Button Content="Отмена" Width="140" Click="Cancel_Click" Background="Gray"/>

@@ -14,19 +14,13 @@
             <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
 
-        <!-- Шапка -->
         <Border Grid.Row="0" Background="#d9e0c9" Padding="20,35,20,15" x:Name="HeaderPanel" Visibility="Collapsed">
             <Grid>
-                <!-- Заголовок по центру -->
                 <TextBlock Text="Список военнослужащих" FontSize="32"  
                            Foreground="#333333" HorizontalAlignment="Center" VerticalAlignment="Top"/>
-
-                <!-- Блок с пользователем: СЛЕВА и внизу -->
                 <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                   
-                    <TextBlock x:Name="TxtUserInfo" FontSize="16"  Foreground="#222222" Margin="0,0,0,6"/>
 
-                    <!-- Кнопка выхода: ТЕПЕРЬ ЗЕЛЕНАЯ и в едином стиле -->
+                    <TextBlock x:Name="TxtUserInfo" FontSize="16"  Foreground="#222222" Margin="0,0,0,6"/>
                     <Button Content="Выйти" Width="120" Height="42" 
                             HorizontalAlignment="Left" Background="#5C6B3C" Foreground="White" 
                             BorderThickness="0" Cursor="Hand" FontSize="16" 
@@ -42,8 +36,6 @@
                 </StackPanel>
             </Grid>
         </Border>
-
-        <!-- Рабочая область (Фрейм) -->
         <Frame Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" 
                Navigated="MainFrame_Navigated"/>
     </Grid>

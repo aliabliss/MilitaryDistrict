@@ -10,15 +10,11 @@ namespace MilitaryDistrict
         {
             InitializeComponent();
             Manager.MainFrame = MainFrame;
-
-            // Запускаем страницу авторизации при старте
             MainFrame.Navigate(new AuthPage());
         }
 
-        // Событие срабатывает при переходе между страницами
         private void MainFrame_Navigated(object sender, System.Windows.Navigation.NavigationEventArgs e)
         {
-            // Если мы ушли с окна авторизации — показываем шапку
             if (e.Content is AuthPage)
             {
                 HeaderPanel.Visibility = Visibility.Collapsed;
@@ -30,7 +26,6 @@ namespace MilitaryDistrict
             }
         }
 
-        // Выход из системы
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
             Manager.CurrentUserRole = null;

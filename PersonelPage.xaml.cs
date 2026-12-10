@@ -29,8 +29,6 @@ namespace MilitaryDistrict
         {
             InitializeComponent();
             _context = new Military_districtEntities();
-
-            // Загружаем все должности в фильтр
             var positions = _context.Personnel.Select(p => p.Position).Distinct().ToList();
             positions.Insert(0, "Все должности");
             ComboFiltr.ItemsSource = positions;
@@ -47,13 +45,13 @@ namespace MilitaryDistrict
 
         private void ApplyPermissions()
         {
-            // Верхние кнопки (Добавить, Архив) видят Админ и Кадровик
+            //добавить, архив видят Админ и Кадровик
             if (Manager.CurrentUserRole == "AdminRole" || Manager.CurrentUserRole == "StaffRole")
             {
                 Add_Button.Visibility = Visibility.Visible;
                 Archive_Button.Visibility = Visibility.Visible;
             }
-            else // Командир
+            else //командир
             {
                 Add_Button.Visibility = Visibility.Collapsed;
                 Archive_Button.Visibility = Visibility.Collapsed;
@@ -67,11 +65,10 @@ namespace MilitaryDistrict
             var people = _context.Personnel
                      .Include(p => p.Companies)
                      .Include(p => p.Ranks)
-                     .AsNoTracking() // <--- ДОБАВИТЬ ЭТО
+                     .AsNoTracking()
                      .Where(p => p.Status == "Служит" || p.Status == null)
                      .ToList();
 
-            // Фильтр для Командира
             if (Manager.CurrentUserRole == "CommanderRole")
             {
                 if (Manager.CurrentUserCompanyID.HasValue)
@@ -80,7 +77,6 @@ namespace MilitaryDistrict
                     people.Clear();
             }
 
-            // Поиск
             if (!string.IsNullOrWhiteSpace(TBox_Search.Text))
             {
                 string text = TBox_Search.Text.ToLower().Trim();
@@ -91,14 +87,12 @@ namespace MilitaryDistrict
                     p.Position.ToLower().Contains(text)).ToList();
             }
 
-            // Фильтр по должности
             if (ComboFiltr.SelectedItem != null && ComboFiltr.SelectedItem.ToString() != "Все должности")
             {
                 string selectedPos = ComboFiltr.SelectedItem.ToString();
                 people = people.Where(p => p.Position.Contains(selectedPos)).ToList();
             }
 
-            // Сортировка
             if (ComboSortField.SelectedIndex == 1) people = people.OrderBy(p => p.LastName).ToList();
             else if (ComboSortField.SelectedIndex == 2) people = people.OrderBy(p => p.Position).ToList();
             else if (ComboSortField.SelectedIndex == 3) people = people.OrderBy(p => p.EnlistmentDate).ToList();
@@ -110,7 +104,7 @@ namespace MilitaryDistrict
             {
                 var history = _context.RankHistory
                                       .Where(h => h.ServicemanID == p.ServicemanID)
-                                      .AsNoTracking() // <--- ДОБАВИТЬ ЭТО
+                                      .AsNoTracking()
                                       .OrderBy(h => h.ChangeDate)
                                       .ToList(); var historyStrings = new List<string>();
 
@@ -157,7 +151,6 @@ namespace MilitaryDistrict
             var selectedItem = (sender as Button)?.Tag as PersonnelDisplay;
             if (selectedItem == null) return;
 
-            // 1. Открываем окно
             using (var freshContext = new Military_districtEntities())
             {
                 var personToEdit = freshContext.Personnel.FirstOrDefault(p => p.ServicemanID == selectedItem.ServicemanID);
@@ -165,17 +158,13 @@ namespace MilitaryDistrict
                 {
                     var editWindow = new EditPersonelWindow(personToEdit);
 
-                    // Если нажали "Сохранить"
                     if (editWindow.ShowDialog() == true)
                     {
-                        // 2. ПОЛНОСТЬЮ СБРАСЫВАЕМ КОНТЕКСТ, чтобы стереть кэш
                         if (_context != null)
                         {
                             _context.Dispose();
                         }
                         _context = new Military_districtEntities();
-
-                        // 3. Перерисовываем список
                         update();
                     }
                 }
@@ -200,20 +189,15 @@ namespace MilitaryDistrict
                         person.Status = "Уволен";
                         person.DismissalReason = dialog.Reason;
 
-                        // Если уволенный был командиром роты — освобождаем аккаунт
                         if (person.Position == "Командир роты")
                         {
                             var acc = context.AppUsers.FirstOrDefault(a => a.ServicemanID == person.ServicemanID);
                             if (acc != null)
                             {
                                 acc.ServicemanID = null;
-
-                                // Заполняем ФИО как NULL
                                 acc.LastName = null;
                                 acc.FirstName = null;
                                 acc.MiddleName = null;
-
-                                // Генерируем строго 3-значный пароль (от 100 до 999), чтобы не сломать CHECK
                                 string dummyPass;
                                 Random rnd = new Random();
                                 do { dummyPass = rnd.Next(100, 1000).ToString(); }

@@ -21,7 +21,6 @@
                 <TextBox x:Name="TBox_Login" Height="36" FontSize="16" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
 
                 <TextBlock Text="Пароль:" FontSize="16" Margin="0,0,0,5"/>
-                <!-- Заменили PasswordBox на обычный TextBox -->
                 <TextBox x:Name="TBox_Password" Height="36" FontSize="16" VerticalContentAlignment="Center" Margin="0,0,0,25"/>
 
                 <Button Content="Войти" Height="45" FontSize="18" 

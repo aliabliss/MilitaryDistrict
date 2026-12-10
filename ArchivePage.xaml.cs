@@ -64,7 +64,7 @@ namespace MilitaryDistrict
 
         private void Restore_Button_Click(object sender, RoutedEventArgs e)
         {
-            if (Manager.CurrentUserRole != "AdminRole") return; // Защита
+            if (Manager.CurrentUserRole != "AdminRole") return; // защита
 
             var selectedItem = (sender as Button)?.Tag as PersonnelDisplay;
             if (selectedItem == null) return;
@@ -76,7 +76,7 @@ namespace MilitaryDistrict
                     var person = context.Personnel.Find(selectedItem.ServicemanID);
                     if (person != null)
                     {
-                        // Если возвращаем командира роты
+                        // если возвращаем командира роты
                         if (person.Position == "Командир роты")
                         {
                             string commanderLogin = "com" + person.CompanyID;
@@ -84,11 +84,9 @@ namespace MilitaryDistrict
 
                             if (acc != null)
                             {
-                                // Проверяем, не занял ли уже эту роту кто-то другой
-                                // Проверяем, не занял ли уже эту роту кто-то другой
+                                // проверка не занял ли уже эту роту кто-то другой  
                                 if (acc.ServicemanID.HasValue && acc.ServicemanID.Value != person.ServicemanID)
                                 {
-                                    // Ищем действующего командира в БД, чтобы узнать его ФИО
                                     var currentCommander = context.Personnel.FirstOrDefault(p => p.ServicemanID == acc.ServicemanID.Value);
 
                                     string commanderName = currentCommander != null
@@ -99,10 +97,9 @@ namespace MilitaryDistrict
                                         $"В этой роте уже есть командир: {commanderName}!\n" +
                                         $"Сначала снимите его с должности, чтобы вернуть этого военного.",
                                         "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
-                                    return; // Прерываем восстановление
+                                    return; // прерываем восстановление
                                 }
 
-                                // Привязываем Павла обратно к аккаунту
                                 acc.ServicemanID = person.ServicemanID;
                                 acc.LastName = person.LastName;
                                 acc.FirstName = person.FirstName;
@@ -110,10 +107,11 @@ namespace MilitaryDistrict
                                 acc.RoleName = "CommanderRole";
                                 acc.DisplayName = "Командир роты №" + person.CompanyID;
 
-                                // Генерируем новый 3-значный пароль (чтобы не нарушить ограничения БД)
                                 string newPass;
                                 Random rnd = new Random();
-                                do { newPass = rnd.Next(100, 1000).ToString(); }
+                                do 
+                                { newPass = rnd.Next(100, 1000).ToString();} 
+                                
                                 while (context.AppUsers.Any(u => u.Password == newPass));
 
                                 acc.Password = newPass;
@@ -124,11 +122,10 @@ namespace MilitaryDistrict
                             }
                         }
 
-                        // Меняем статус
+                        // меняем статус
                         person.Status = "Служит";
                         person.DismissalReason = null;
 
-                        // Сохраняем все изменения разом
                         context.SaveChanges();
                     }
                 }

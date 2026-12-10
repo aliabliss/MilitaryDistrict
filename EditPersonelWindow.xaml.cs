@@ -56,7 +56,7 @@ namespace MilitaryDistrict
                     _selectedCombat.AddRange(existingCombats);
                     ListCombat.ItemsSource = _selectedCombat;
 
-                    // Запоминаем старые значения для сравнения
+                    //запоминаем старые значения для сравнения
                     _oldRankID = _person.RankID;
                     _oldPosition = _person.Position?.Trim() ?? "";
 
@@ -151,7 +151,7 @@ namespace MilitaryDistrict
             string newPosition = ComboPosition.SelectedItem.ToString().Trim();
             int selectedCompanyId = (int)ComboCompany.SelectedValue;
 
-            // Проверка второго командира
+            //проверка второго командира
             if (newPosition == "Командир роты")
             {
                 using (var checkContext = new Military_districtEntities())
@@ -191,7 +191,6 @@ namespace MilitaryDistrict
                         personToSave.Status = "Служит";
                     }
 
-                    // ЗАПОМИНАЕМ СТАРЫЕ ЗНАЧЕНИЯ ДЛЯ ИСТОРИИ (на случай если _person null при создании)
                     int prevRankId = personToSave.RankID;
                     string prevPosition = personToSave.Position;
 
@@ -207,7 +206,7 @@ namespace MilitaryDistrict
                     if (_isNew)
                         context.SaveChanges();
 
-                    // Очистка старых аккаунтов
+                    //очистка старых аккаунтов
                     var allOldAccounts = context.AppUsers.Where(a => a.ServicemanID == personToSave.ServicemanID).ToList();
                     foreach (var oldAcc in allOldAccounts)
                     {
@@ -225,7 +224,7 @@ namespace MilitaryDistrict
                         }
                     }
 
-                    // Назначение на должность
+                    //назначение на должность
                     if (newPosition == "Командир роты")
                     {
                         var account = context.AppUsers.FirstOrDefault(a => a.Login == commanderLogin);
@@ -265,7 +264,7 @@ namespace MilitaryDistrict
                         }
                     }
 
-                    // Сохранение наград и операций
+                    //сохранение наград и операций
                     var existingAwards = context.PersonnelAwards.Where(pa => pa.ServicemanID == personToSave.ServicemanID).ToList();
                     foreach (var old in existingAwards)
                         if (!_selectedAwards.Any(a => a.AwardID == old.AwardID)) context.PersonnelAwards.Remove(old);
@@ -282,9 +281,6 @@ namespace MilitaryDistrict
 
                     context.SaveChanges();
 
-                    // ==========================================
-                    // ДОБАВЛЕНИЕ ИСТОРИИ (Строго в конце)
-                    // ==========================================
                     if (_isNew)
                     {
                         AddHistory(context, personToSave, "Призыв");
