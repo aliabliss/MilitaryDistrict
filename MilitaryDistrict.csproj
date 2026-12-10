@@ -64,6 +64,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AppUsers.cs">
+      <DependentUpon>Military district.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ArchivePage.xaml.cs">
+      <DependentUpon>ArchivePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="AuthPage.xaml.cs">
+      <DependentUpon>AuthPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Awards.cs">
       <DependentUpon>Military district.tt</DependentUpon>
     </Compile>
@@ -72,6 +81,9 @@
     </Compile>
     <Compile Include="Companies.cs">
       <DependentUpon>Military district.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DismissalWindow.xaml.cs">
+      <DependentUpon>DismissalWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="EditPersonelWindow.xaml.cs">
       <DependentUpon>EditPersonelWindow.xaml</DependentUpon>
@@ -102,9 +114,22 @@
     <Compile Include="Ranks.cs">
       <DependentUpon>Military district.tt</DependentUpon>
     </Compile>
+    <Compile Include="RoleToVisibilityConverter.cs" />
     <Compile Include="TroopTypes.cs">
       <DependentUpon>Military district.tt</DependentUpon>
     </Compile>
+    <Page Include="ArchivePage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AuthPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DismissalWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="EditPersonelWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

@@ -27,6 +27,9 @@
         <AssociationConnector Association="Model.FK_PersonnelCombat_Personnel" ManuallyRouted="false" />
         <AssociationConnector Association="Model.FK_RankHistory_Personnel" ManuallyRouted="false" />
         <AssociationConnector Association="Model.FK_RankHistory_Ranks" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="Model.AppUsers" Width="1.5" PointX="7.375" PointY="0.75" />
+        <AssociationConnector Association="Model.FK_AppUsers_Companies" />
+        <AssociationConnector Association="Model.FK_AppUsers_Personnel" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

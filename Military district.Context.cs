@@ -15,16 +15,6 @@ namespace MilitaryDistrict
     
     public partial class Military_districtEntities : DbContext
     {
-        private static Military_districtEntities _context;
-        public static Military_districtEntities GetContext()
-        {
-            if (_context == null)
-                _context = new Military_districtEntities();
-            return _context;
-        }
-       
-
-
         public Military_districtEntities()
             : base("name=Military_districtEntities")
         {
@@ -46,5 +36,6 @@ namespace MilitaryDistrict
         public virtual DbSet<RankHistory> RankHistory { get; set; }
         public virtual DbSet<Ranks> Ranks { get; set; }
         public virtual DbSet<TroopTypes> TroopTypes { get; set; }
+        public virtual DbSet<AppUsers> AppUsers { get; set; }
     }
 }

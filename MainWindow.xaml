@@ -5,17 +5,46 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MilitaryDistrict"
         mc:Ignorable="d"
-        Title="Военный округ" Height="450" Width="800" FontFamily="Segoe UI">
-    <Grid Background="#d9e0c9">
+        Title="Военный округ" Height="800" Width="1300" 
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI"
+        Background="#d9e0c9">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="100"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
-            <RowDefinition Height="30"></RowDefinition>
         </Grid.RowDefinitions>
-        <TextBlock Text="Список военнослужащих" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Stretch"></TextBlock>
-        <Frame Name="MainFrame" Grid.RowSpan="2" Grid.Row="1" ContentRendered="MainFrame_ContentRendered" NavigationUIVisibility="Hidden"/>
 
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="#d9e0c9" Padding="20,35,20,15" x:Name="HeaderPanel" Visibility="Collapsed">
+            <Grid>
+                <!-- Заголовок по центру -->
+                <TextBlock Text="Список военнослужащих" FontSize="32"  
+                           Foreground="#333333" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
+                <!-- Блок с пользователем: СЛЕВА и внизу -->
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                   
+                    <TextBlock x:Name="TxtUserInfo" FontSize="16"  Foreground="#222222" Margin="0,0,0,6"/>
 
+                    <!-- Кнопка выхода: ТЕПЕРЬ ЗЕЛЕНАЯ и в едином стиле -->
+                    <Button Content="Выйти" Width="120" Height="42" 
+                            HorizontalAlignment="Left" Background="#5C6B3C" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand" FontSize="16" 
+                            Click="Logout_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Рабочая область (Фрейм) -->
+        <Frame Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" 
+               Navigated="MainFrame_Navigated"/>
     </Grid>
 </Window>

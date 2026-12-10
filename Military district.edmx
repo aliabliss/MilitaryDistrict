@@ -4,7 +4,22 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Хранилище Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AppUsers">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServicemanID" Type="int" />
+          <Property Name="CompanyID" Type="int" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="100" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="100" />
+          <Property Name="DisplayName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="Awards">
           <Key>
             <PropertyRef Name="AwardID" />
@@ -61,6 +76,8 @@
           <Property Name="BirthDate" Type="date" Nullable="false" />
           <Property Name="EnlistmentDate" Type="date" Nullable="false" />
           <Property Name="RankID" Type="int" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DismissalReason" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="PersonnelAwards">
           <Key>
@@ -107,6 +124,30 @@
           <Property Name="TroopTypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="TroopTypeName" Type="nvarchar" MaxLength="100" Nullable="false" />
         </EntityType>
+        <Association Name="FK_AppUsers_Companies">
+          <End Role="Companies" Type="Self.Companies" Multiplicity="0..1" />
+          <End Role="AppUsers" Type="Self.AppUsers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Companies">
+              <PropertyRef Name="CompanyID" />
+            </Principal>
+            <Dependent Role="AppUsers">
+              <PropertyRef Name="CompanyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUsers_Personnel">
+          <End Role="Personnel" Type="Self.Personnel" Multiplicity="0..1" />
+          <End Role="AppUsers" Type="Self.AppUsers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="AppUsers">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Companies_MilitaryUnits">
           <End Role="MilitaryUnits" Type="Self.MilitaryUnits" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -250,6 +291,7 @@
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="Хранилище ModelContainer">
+          <EntitySet Name="AppUsers" EntityType="Self.AppUsers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Awards" EntityType="Self.Awards" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CombatOperations" EntityType="Self.CombatOperations" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Companies" EntityType="Self.Companies" Schema="dbo" store:Type="Tables" />
@@ -261,6 +303,14 @@
           <EntitySet Name="RankHistory" EntityType="Self.RankHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Ranks" EntityType="Self.Ranks" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TroopTypes" EntityType="Self.TroopTypes" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AppUsers_Companies" Association="Self.FK_AppUsers_Companies">
+            <End Role="Companies" EntitySet="Companies" />
+            <End Role="AppUsers" EntitySet="AppUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUsers_Personnel" Association="Self.FK_AppUsers_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="AppUsers" EntitySet="AppUsers" />
+          </AssociationSet>
           <AssociationSet Name="FK_Companies_MilitaryUnits" Association="Self.FK_Companies_MilitaryUnits">
             <End Role="MilitaryUnits" EntitySet="MilitaryUnits" />
             <End Role="Companies" EntitySet="Companies" />
@@ -306,8 +356,7 @@
             <End Role="RankHistory" EntitySet="RankHistory" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -338,6 +387,7 @@
           <Property Name="CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="MilitaryUnits" Relationship="Self.FK_Companies_MilitaryUnits" FromRole="Companies" ToRole="MilitaryUnits" />
           <NavigationProperty Name="Personnel" Relationship="Self.FK_Personnel_Companies" FromRole="Companies" ToRole="Personnel" />
+          <NavigationProperty Name="AppUsers" Relationship="Model.FK_AppUsers_Companies" FromRole="Companies" ToRole="AppUsers" />
         </EntityType>
         <EntityType Name="Locations">
           <Key>
@@ -380,6 +430,9 @@
           <NavigationProperty Name="PersonnelAwards" Relationship="Self.FK_PersonnelAwards_Personnel" FromRole="Personnel" ToRole="PersonnelAwards" />
           <NavigationProperty Name="PersonnelCombatParticipation" Relationship="Self.FK_PersonnelCombat_Personnel" FromRole="Personnel" ToRole="PersonnelCombatParticipation" />
           <NavigationProperty Name="RankHistory" Relationship="Self.FK_RankHistory_Personnel" FromRole="Personnel" ToRole="RankHistory" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DismissalReason" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppUsers" Relationship="Model.FK_AppUsers_Personnel" FromRole="Personnel" ToRole="AppUsers" />
         </EntityType>
         <EntityType Name="PersonnelAwards">
           <Key>
@@ -633,7 +686,57 @@
             <End Role="Ranks" EntitySet="Ranks" />
             <End Role="RankHistory" EntitySet="RankHistory" />
           </AssociationSet>
+          <EntitySet Name="AppUsers" EntityType="Model.AppUsers" />
+          <AssociationSet Name="FK_AppUsers_Companies" Association="Model.FK_AppUsers_Companies">
+            <End Role="Companies" EntitySet="Companies" />
+            <End Role="AppUsers" EntitySet="AppUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUsers_Personnel" Association="Model.FK_AppUsers_Personnel">
+            <End Role="Personnel" EntitySet="Personnel" />
+            <End Role="AppUsers" EntitySet="AppUsers" />
+          </AssociationSet>
         </EntityContainer>
+        <EntityType Name="AppUsers">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RoleName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CompanyID" Type="Int32" />
+          <Property Name="ServicemanID" Type="Int32" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MiddleName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Companies" Relationship="Model.FK_AppUsers_Companies" FromRole="AppUsers" ToRole="Companies" />
+          <NavigationProperty Name="Personnel" Relationship="Model.FK_AppUsers_Personnel" FromRole="AppUsers" ToRole="Personnel" />
+        </EntityType>
+        <Association Name="FK_AppUsers_Companies">
+          <End Type="Model.Companies" Role="Companies" Multiplicity="0..1" />
+          <End Type="Model.AppUsers" Role="AppUsers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Companies">
+              <PropertyRef Name="CompanyID" />
+            </Principal>
+            <Dependent Role="AppUsers">
+              <PropertyRef Name="CompanyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUsers_Personnel">
+          <End Type="Model.Personnel" Role="Personnel" Multiplicity="0..1" />
+          <End Type="Model.AppUsers" Role="AppUsers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Personnel">
+              <PropertyRef Name="ServicemanID" />
+            </Principal>
+            <Dependent Role="AppUsers">
+              <PropertyRef Name="ServicemanID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -691,6 +794,8 @@
           <EntitySetMapping Name="Personnel">
             <EntityTypeMapping TypeName="Model.Personnel">
               <MappingFragment StoreEntitySet="Personnel">
+                <ScalarProperty Name="DismissalReason" ColumnName="DismissalReason" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="ServicemanID" ColumnName="ServicemanID" />
                 <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
@@ -750,6 +855,22 @@
               <MappingFragment StoreEntitySet="TroopTypes">
                 <ScalarProperty Name="TroopTypeID" ColumnName="TroopTypeID" />
                 <ScalarProperty Name="TroopTypeName" ColumnName="TroopTypeName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppUsers">
+            <EntityTypeMapping TypeName="Model.AppUsers">
+              <MappingFragment StoreEntitySet="AppUsers">
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="ServicemanID" ColumnName="ServicemanID" />
+                <ScalarProperty Name="CompanyID" ColumnName="CompanyID" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -18,6 +18,7 @@ namespace MilitaryDistrict
         public Companies()
         {
             this.Personnel = new HashSet<Personnel>();
+            this.AppUsers = new HashSet<AppUsers>();
         }
     
         public int CompanyID { get; set; }
@@ -27,5 +28,7 @@ namespace MilitaryDistrict
         public virtual MilitaryUnits MilitaryUnits { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Personnel> Personnel { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AppUsers> AppUsers { get; set; }
     }
 }

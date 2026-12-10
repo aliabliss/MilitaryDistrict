@@ -1,102 +1,134 @@
 ﻿<Window x:Class="MilitaryDistrict.EditPersonelWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:MilitaryDistrict"
-        mc:Ignorable="d"
-        Title="EditPersonelWindow" Height="800" Width="450">
-    <Grid Margin="15">
+        Title="Редактирование военнослужащего" Height="920" Width="650" 
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,10,12"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5,0"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="30,20,30,20">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="160"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- 0 Фамилия -->
             <RowDefinition Height="Auto"/>
-            <!-- 1 Имя -->
             <RowDefinition Height="Auto"/>
-            <!-- 2 Отчество -->
             <RowDefinition Height="Auto"/>
-            <!-- 3 Должность -->
             <RowDefinition Height="Auto"/>
-            <!-- 4 Звание -->
             <RowDefinition Height="Auto"/>
-            <!-- 5 ПРИЧИНА ИЗМЕНЕНИЯ (НОВОЕ) -->
             <RowDefinition Height="Auto"/>
-            <!-- 6 Рота -->
             <RowDefinition Height="Auto"/>
-            <!-- 7 Дата рождения -->
             <RowDefinition Height="Auto"/>
-            <!-- 8 Дата призыва -->
             <RowDefinition Height="10"/>
             <RowDefinition Height="Auto"/>
-            <!-- 10 Заголовок Награды -->
-            <RowDefinition Height="60"/>
-            <!-- 11 Список Награды -->
+            <RowDefinition Height="120"/>
             <RowDefinition Height="Auto"/>
-            <!-- 12 Заголовок Операции -->
-            <RowDefinition Height="60"/>
-            <!-- 13 Список Операции -->
+            <RowDefinition Height="120"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Фамилия:" Grid.Row="0" VerticalAlignment="Center" Margin="0,5"/>
-        <TextBox x:Name="TBox_LastName" Grid.Row="0" Grid.Column="1" Margin="0,5"/>
+        <TextBlock Text="Фамилия:" Grid.Row="0" />
+        <TextBox x:Name="TBox_LastName" Grid.Row="0" Grid.Column="1" />
 
-        <TextBlock Text="Имя:" Grid.Row="1" VerticalAlignment="Center" Margin="0,5"/>
-        <TextBox x:Name="TBox_FirstName" Grid.Row="1" Grid.Column="1" Margin="0,5"/>
+        <TextBlock Text="Имя:" Grid.Row="1" />
+        <TextBox x:Name="TBox_FirstName" Grid.Row="1" Grid.Column="1" />
 
-        <TextBlock Text="Отчество:" Grid.Row="2" VerticalAlignment="Center" Margin="0,5"/>
-        <TextBox x:Name="TBox_MiddleName" Grid.Row="2" Grid.Column="1" Margin="0,5"/>
+        <TextBlock Text="Отчество:" Grid.Row="2" />
+        <TextBox x:Name="TBox_MiddleName" Grid.Row="2" Grid.Column="1" />
 
-        <TextBlock Text="Должность:" Grid.Row="3" VerticalAlignment="Center" Margin="0,5"/>
-        <ComboBox x:Name="ComboPosition" Grid.Row="3" Grid.Column="1" Margin="0,5"/>
+        <TextBlock Text="Должность:" Grid.Row="3" />
+        <ComboBox x:Name="ComboPosition" Grid.Row="3" Grid.Column="1" />
 
-        <TextBlock Text="Звание:" Grid.Row="4" VerticalAlignment="Center" Margin="0,5"/>
-        <ComboBox x:Name="ComboRank" Grid.Row="4" Grid.Column="1" Margin="0,5" DisplayMemberPath="RankName" SelectedValuePath="RankID"/>
+        <TextBlock Text="Звание:" Grid.Row="4" />
+        <ComboBox x:Name="ComboRank" Grid.Row="4" Grid.Column="1" DisplayMemberPath="RankName" SelectedValuePath="RankID"/>
 
-        <TextBlock Text="Причина:" Grid.Row="5" VerticalAlignment="Center" Margin="0,5" FontWeight="SemiBold"/>
-        <ComboBox x:Name="ComboReason" Grid.Row="5" Grid.Column="1" Margin="0,5">
+        <TextBlock Text="Причина изменения:" Grid.Row="5" />
+        <ComboBox x:Name="ComboReason" Grid.Row="5" Grid.Column="1">
             <ComboBoxItem Content="Присвоение звания"/>
             <ComboBoxItem Content="Окончание военного училища"/>
             <ComboBoxItem Content="Назначение на должность"/>
             <ComboBoxItem Content="Призыв"/>
         </ComboBox>
 
-        <TextBlock Text="Рота:" Grid.Row="6" VerticalAlignment="Center" Margin="0,5"/>
-        <ComboBox x:Name="ComboCompany" Grid.Row="6" Grid.Column="1" Margin="0,5" DisplayMemberPath="CompanyName" SelectedValuePath="CompanyID"/>
+        <TextBlock Text="Рота:" Grid.Row="6" />
+        <ComboBox x:Name="ComboCompany" Grid.Row="6" Grid.Column="1" DisplayMemberPath="CompanyName" SelectedValuePath="CompanyID"/>
 
-        <TextBlock Text="Дата рождения:" Grid.Row="7" VerticalAlignment="Center" Margin="0,5"/>
-        <DatePicker x:Name="DP_BirthDate" Grid.Row="7" Grid.Column="1" Margin="0,5"/>
+        <TextBlock Text="Дата рождения:" Grid.Row="7" />
+        <DatePicker x:Name="DP_BirthDate" Grid.Row="7" Grid.Column="1" SelectedDateChanged="DP_BirthDate_SelectedDateChanged"/>
 
-        <TextBlock Text="Дата призыва:" Grid.Row="8" VerticalAlignment="Center" Margin="0,5"/>
-        <DatePicker x:Name="DP_EnlistmentDate" Grid.Row="8" Grid.Column="1" Margin="0,5"/>
+        <TextBlock Text="Дата призыва:" Grid.Row="8" />
+        <DatePicker x:Name="DP_EnlistmentDate" Grid.Row="8" Grid.Column="1" />
 
-        <Border Grid.Row="9" Grid.ColumnSpan="2" BorderBrush="LightGray" BorderThickness="0,1,0,1" Margin="0,10"/>
+        <Border Grid.Row="9" Grid.ColumnSpan="2" BorderBrush="LightGray" BorderThickness="0,1,0,1" Margin="0,10,0,15"/>
 
         <!-- НАГРАДЫ -->
-        <TextBlock Text="Награды:" Grid.Row="10" VerticalAlignment="Center" Margin="0,5" FontWeight="SemiBold"/>
-        <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
-            <ComboBox x:Name="ComboAward" Width="150" DisplayMemberPath="AwardName" SelectedValuePath="AwardID"/>
-            <Button Content="Добавить" Width="70" Margin="5,0,0,0" Click="AddAward_Click" Background="#708f50" Foreground="White"/>
+        <TextBlock Text="Награды:" Grid.Row="10" VerticalAlignment="Top" Margin="0,10,0,0"/>
+        <StackPanel Grid.Row="10" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <ComboBox x:Name="ComboAward" Width="250" DisplayMemberPath="AwardName" SelectedValuePath="AwardID" Margin="0"/>
+            <Button Content="Добавить" Width="100" Margin="10,0,0,0" Click="AddAward_Click" Background="#5C6B3C"/>
         </StackPanel>
-        <ListBox x:Name="ListAwards" Grid.Row="11" Grid.Column="1" Margin="0,5" DisplayMemberPath="AwardName"/>
-        <Button Grid.Row="11" Grid.Column="1" Content="Удалить выбранную" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,0,5" Width="120" Click="RemoveAward_Click" Background="#d9534f" Foreground="White"/>
+
+        <Grid Grid.Row="11" Grid.Column="1">
+            <!-- Увеличили высоту списков наград -->
+            <ListBox x:Name="ListAwards" DisplayMemberPath="AwardName" Margin="0,0,0,35"/>
+            <Button Content="Удалить выбранную" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="160" Click="RemoveAward_Click" Background="#7A2E2E"/>
+        </Grid>
 
         <!-- ОПЕРАЦИИ -->
-        <TextBlock Text="Боевые операции:" Grid.Row="12" VerticalAlignment="Center" Margin="0,5" FontWeight="SemiBold"/>
-        <StackPanel Grid.Row="12" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
-            <ComboBox x:Name="ComboCombat" Width="150" DisplayMemberPath="OperationName" SelectedValuePath="OperationID"/>
-            <Button Content="Добавить" Width="70" Margin="5,0,0,0" Click="AddCombat_Click" Background="#708f50" Foreground="White"/>
+        <TextBlock Text="Боевые операции:" Grid.Row="12" VerticalAlignment="Top" Margin="0,10,0,0"/>
+        <StackPanel Grid.Row="12" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <ComboBox x:Name="ComboCombat" Width="250" DisplayMemberPath="OperationName" SelectedValuePath="OperationID" Margin="0"/>
+            <Button Content="Добавить" Width="100" Margin="10,0,0,0" Click="AddCombat_Click" Background="#5C6B3C"/>
         </StackPanel>
-        <ListBox x:Name="ListCombat" Grid.Row="13" Grid.Column="1" Margin="0,5" DisplayMemberPath="OperationName"/>
-        <Button Grid.Row="13" Grid.Column="1" Content="Удалить выбранную" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,0,5" Width="120" Click="RemoveCombat_Click" Background="#d9534f" Foreground="White"/>
 
-        <StackPanel Grid.Row="14" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">
-            <Button Content="Сохранить" Width="100" Height="30" Click="Save_Click" Background="#708f50" Foreground="White" Margin="0,0,10,0"/>
-            <Button Content="Отмена" Width="100" Height="30" Click="Cancel_Click" Background="Gray" Foreground="White"/>
+        <Grid Grid.Row="13" Grid.Column="1">
+            <!-- Увеличили высоту списков операций -->
+            <ListBox x:Name="ListCombat" DisplayMemberPath="OperationName" Margin="0,0,0,35"/>
+            <Button Content="Удалить выбранную" VerticalAlignment="Bottom" HorizontalAlignment="Right" Width="160" Click="RemoveCombat_Click" Background="#7A2E2E"/>
+        </Grid>
+
+        <!-- КНОПКИ ВНИЗУ -->
+        <StackPanel Grid.Row="14" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,20,0,0">
+            <Button Content="Сохранить" Width="140" Click="Save_Click" Background="#5C6B3C" Margin="0,0,15,0"/>
+            <Button Content="Отмена" Width="140" Click="Cancel_Click" Background="Gray"/>
         </StackPanel>
     </Grid>
 </Window>

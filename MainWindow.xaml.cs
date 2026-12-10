@@ -1,40 +1,43 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MilitaryDistrict
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
-            MainFrame.Navigate(new PersonelPage());
             Manager.MainFrame = MainFrame;
+
+            // Запускаем страницу авторизации при старте
+            MainFrame.Navigate(new AuthPage());
         }
 
-        private void MainFrame_ContentRendered(object sender, EventArgs e)
+        // Событие срабатывает при переходе между страницами
+        private void MainFrame_Navigated(object sender, System.Windows.Navigation.NavigationEventArgs e)
         {
-
+            // Если мы ушли с окна авторизации — показываем шапку
+            if (e.Content is AuthPage)
+            {
+                HeaderPanel.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                HeaderPanel.Visibility = Visibility.Visible;
+                TxtUserInfo.Text = "Вы вошли как: " + Manager.CurrentUserDisplayName;
+            }
         }
 
-        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        // Выход из системы
+        private void Logout_Click(object sender, RoutedEventArgs e)
         {
+            Manager.CurrentUserRole = null;
+            Manager.CurrentUserCompanyID = null;
+            Manager.CurrentUserDisplayName = null;
 
+            MainFrame.Navigate(new AuthPage());
         }
     }
 }

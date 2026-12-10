@@ -48,37 +48,47 @@ namespace MilitaryDistrict
                     DP_BirthDate.SelectedDate = _person.BirthDate;
                     DP_EnlistmentDate.SelectedDate = _person.EnlistmentDate;
 
-                    // Загружаем награды
-                    var existingAwards = context.PersonnelAwards
-                                                .Where(pa => pa.ServicemanID == _person.ServicemanID)
-                                                .Select(pa => pa.Awards)
-                                                .ToList();
+                    var existingAwards = context.PersonnelAwards.Where(pa => pa.ServicemanID == _person.ServicemanID).Select(pa => pa.Awards).ToList();
                     _selectedAwards.AddRange(existingAwards);
                     ListAwards.ItemsSource = _selectedAwards;
 
-                    // Загружаем операции
-                    var existingCombats = context.PersonnelCombatParticipation
-                                                 .Where(pc => pc.ServicemanID == _person.ServicemanID)
-                                                 .Select(pc => pc.CombatOperations)
-                                                 .ToList();
+                    var existingCombats = context.PersonnelCombatParticipation.Where(pc => pc.ServicemanID == _person.ServicemanID).Select(pc => pc.CombatOperations).ToList();
                     _selectedCombat.AddRange(existingCombats);
                     ListCombat.ItemsSource = _selectedCombat;
 
+                    // Запоминаем старые значения для сравнения
                     _oldRankID = _person.RankID;
                     _oldPosition = _person.Position?.Trim() ?? "";
 
-                    ComboReason.SelectedIndex = 0; // По умолчанию "Присвоение звания"
+                    ComboReason.IsEnabled = true;
+                    ComboReason.SelectedIndex = 0;
+
+                    foreach (ComboBoxItem item in ComboReason.Items)
+                    {
+                        if (item.Content.ToString() == "Призыв")
+                        {
+                            ComboReason.Items.Remove(item);
+                            break;
+                        }
+                    }
                 }
                 else
                 {
                     this.Title = "Добавление военнослужащего";
-                    DP_BirthDate.SelectedDate = DateTime.Now.AddYears(-20);
+                    DP_BirthDate.SelectedDate = DateTime.Now.AddYears(-18);
                     DP_EnlistmentDate.SelectedDate = DateTime.Now;
                     ComboRank.SelectedIndex = 0;
                     ComboPosition.SelectedIndex = 0;
-                    ComboReason.SelectedIndex = 3; // По умолчанию "Призыв"
+                    ComboReason.SelectedIndex = 3;
+                    ComboReason.IsEnabled = false;
                 }
             }
+        }
+
+        private void DP_BirthDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DP_BirthDate.SelectedDate != null && _isNew)
+                DP_EnlistmentDate.SelectedDate = DP_BirthDate.SelectedDate.Value.AddYears(18);
         }
 
         private void AddAward_Click(object sender, RoutedEventArgs e)
@@ -138,98 +148,186 @@ namespace MilitaryDistrict
                 return;
             }
 
-            using (var context = new Military_districtEntities())
+            string newPosition = ComboPosition.SelectedItem.ToString().Trim();
+            int selectedCompanyId = (int)ComboCompany.SelectedValue;
+
+            // Проверка второго командира
+            if (newPosition == "Командир роты")
             {
-                Personnel personToSave = _isNew ? new Personnel() : context.Personnel.Find(_person.ServicemanID);
-                if (_isNew) context.Personnel.Add(personToSave);
-
-                personToSave.LastName = TBox_LastName.Text;
-                personToSave.FirstName = TBox_FirstName.Text;
-                personToSave.MiddleName = TBox_MiddleName.Text;
-
-                string newPosition = ComboPosition.SelectedItem.ToString().Trim();
-                personToSave.Position = newPosition;
-                personToSave.CompanyID = (int)ComboCompany.SelectedValue;
-                personToSave.BirthDate = DP_BirthDate.SelectedDate.Value;
-                personToSave.EnlistmentDate = DP_EnlistmentDate.SelectedDate.Value;
-                personToSave.RankID = (int)ComboRank.SelectedValue;
-
-                context.SaveChanges();
-
-                // СОХРАНЕНИЕ НАГРАД
-                var oldAwards = context.PersonnelAwards.Where(pa => pa.ServicemanID == personToSave.ServicemanID).ToList();
-                context.PersonnelAwards.RemoveRange(oldAwards);
-                foreach (var award in _selectedAwards)
+                using (var checkContext = new Military_districtEntities())
                 {
-                    context.PersonnelAwards.Add(new PersonnelAwards
+                    int currentId = _isNew ? 0 : (_person != null ? _person.ServicemanID : 0);
+                    var existingCommander = checkContext.Personnel.FirstOrDefault(p =>
+                        p.CompanyID == selectedCompanyId &&
+                        p.Position == "Командир роты" &&
+                        (p.Status == "Служит" || p.Status == null) &&
+                        p.ServicemanID != currentId);
+
+                    if (existingCommander != null)
                     {
-                        ServicemanID = personToSave.ServicemanID,
-                        AwardID = award.AwardID,
-                        AwardDate = DateTime.Now,
-                        Quantity = 1
-                    });
-                }
-
-                // СОХРАНЕНИЕ ОПЕРАЦИЙ
-                var oldCombats = context.PersonnelCombatParticipation.Where(pc => pc.ServicemanID == personToSave.ServicemanID).ToList();
-                context.PersonnelCombatParticipation.RemoveRange(oldCombats);
-                foreach (var combat in _selectedCombat)
-                {
-                    context.PersonnelCombatParticipation.Add(new PersonnelCombatParticipation
-                    {
-                        ServicemanID = personToSave.ServicemanID,
-                        OperationID = combat.OperationID
-                    });
-                }
-
-                context.SaveChanges();
-
-                // ЛОГИКА ИСТОРИИ (С ПРИЧИНОЙ)
-                bool rankChanged = _oldRankID != (int)ComboRank.SelectedValue;
-                bool positionChanged = _oldPosition != newPosition;
-
-                string selectedReason = (ComboReason.SelectedItem as ComboBoxItem)?.Content.ToString() ?? "Присвоение звания";
-
-                if (_isNew)
-                {
-                    AddHistory(context, personToSave, "Призыв");
-                }
-                else if (rankChanged && positionChanged)
-                {
-                    AddHistory(context, personToSave, selectedReason);
-                    AddHistory(context, personToSave, "Назначение на должность");
-                }
-                else if (rankChanged)
-                {
-                    AddHistory(context, personToSave, selectedReason);
-                }
-                else if (positionChanged)
-                {
-                    AddHistory(context, personToSave, "Назначение на должность");
+                        MessageBox.Show($"В выбранной роте уже есть командир: {existingCommander.LastName} {existingCommander.FirstName}!\nСначала смените его должность.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
                 }
             }
 
-            this.DialogResult = true;
+            string commanderLogin = "com" + selectedCompanyId;
+            string generatedPassword = null;
+            string generatedLogin = null;
+
+            try
+            {
+                using (var context = new Military_districtEntities())
+                {
+                    Personnel personToSave = _isNew ? new Personnel() : context.Personnel.Find(_person.ServicemanID);
+
+                    if (personToSave == null) return;
+
+                    bool wasCommanderBefore = !_isNew && _oldPosition == "Командир роты" && newPosition != "Командир роты";
+
+                    if (_isNew)
+                    {
+                        context.Personnel.Add(personToSave);
+                        personToSave.Status = "Служит";
+                    }
+
+                    // ЗАПОМИНАЕМ СТАРЫЕ ЗНАЧЕНИЯ ДЛЯ ИСТОРИИ (на случай если _person null при создании)
+                    int prevRankId = personToSave.RankID;
+                    string prevPosition = personToSave.Position;
+
+                    personToSave.LastName = TBox_LastName.Text;
+                    personToSave.FirstName = TBox_FirstName.Text;
+                    personToSave.MiddleName = TBox_MiddleName.Text;
+                    personToSave.Position = newPosition;
+                    personToSave.CompanyID = selectedCompanyId;
+                    personToSave.BirthDate = DP_BirthDate.SelectedDate.Value;
+                    personToSave.EnlistmentDate = DP_EnlistmentDate.SelectedDate.Value;
+                    personToSave.RankID = (int)ComboRank.SelectedValue;
+
+                    if (_isNew)
+                        context.SaveChanges();
+
+                    // Очистка старых аккаунтов
+                    var allOldAccounts = context.AppUsers.Where(a => a.ServicemanID == personToSave.ServicemanID).ToList();
+                    foreach (var oldAcc in allOldAccounts)
+                    {
+                        if (oldAcc.Login != commanderLogin || newPosition != "Командир роты")
+                        {
+                            oldAcc.ServicemanID = null;
+                            oldAcc.LastName = null;
+                            oldAcc.FirstName = null;
+                            oldAcc.MiddleName = null;
+                            string dummyPass;
+                            Random rnd = new Random();
+                            do { dummyPass = rnd.Next(100, 1000).ToString(); }
+                            while (context.AppUsers.Any(u => u.Password == dummyPass));
+                            oldAcc.Password = dummyPass;
+                        }
+                    }
+
+                    // Назначение на должность
+                    if (newPosition == "Командир роты")
+                    {
+                        var account = context.AppUsers.FirstOrDefault(a => a.Login == commanderLogin);
+                        if (account == null)
+                        {
+                            account = new AppUsers { Login = commanderLogin, CompanyID = selectedCompanyId, RoleName = "CommanderRole" };
+                            context.AppUsers.Add(account);
+                        }
+                        else if (account.ServicemanID.HasValue && account.ServicemanID.Value != personToSave.ServicemanID)
+                        {
+                            MessageBox.Show($"Аккаунт для этой роты уже занят! Сначала снимите его с должности командира.", "Ошибка");
+                            return;
+                        }
+
+                        account.ServicemanID = personToSave.ServicemanID;
+                        account.LastName = personToSave.LastName;
+                        account.FirstName = personToSave.FirstName;
+                        account.MiddleName = personToSave.MiddleName;
+                        account.CompanyID = selectedCompanyId;
+                        account.RoleName = "CommanderRole";
+                        account.DisplayName = "Командир роты №" + selectedCompanyId;
+
+                        if (string.IsNullOrEmpty(account.Password) || account.Password.Length != 3)
+                        {
+                            string newPass;
+                            Random rnd = new Random();
+                            do { newPass = rnd.Next(100, 1000).ToString(); }
+                            while (context.AppUsers.Any(u => u.Password == newPass));
+                            account.Password = newPass;
+                            generatedPassword = newPass;
+                            generatedLogin = account.Login;
+                        }
+                        else
+                        {
+                            generatedPassword = account.Password;
+                            generatedLogin = account.Login;
+                        }
+                    }
+
+                    // Сохранение наград и операций
+                    var existingAwards = context.PersonnelAwards.Where(pa => pa.ServicemanID == personToSave.ServicemanID).ToList();
+                    foreach (var old in existingAwards)
+                        if (!_selectedAwards.Any(a => a.AwardID == old.AwardID)) context.PersonnelAwards.Remove(old);
+                    foreach (var aw in _selectedAwards)
+                        if (!existingAwards.Any(x => x.AwardID == aw.AwardID))
+                            context.PersonnelAwards.Add(new PersonnelAwards { ServicemanID = personToSave.ServicemanID, AwardID = aw.AwardID, Quantity = 1, AwardDate = DateTime.Now });
+
+                    var existingCombats = context.PersonnelCombatParticipation.Where(pc => pc.ServicemanID == personToSave.ServicemanID).ToList();
+                    foreach (var old in existingCombats)
+                        if (!_selectedCombat.Any(c => c.OperationID == old.OperationID)) context.PersonnelCombatParticipation.Remove(old);
+                    foreach (var op in _selectedCombat)
+                        if (!existingCombats.Any(x => x.OperationID == op.OperationID))
+                            context.PersonnelCombatParticipation.Add(new PersonnelCombatParticipation { ServicemanID = personToSave.ServicemanID, OperationID = op.OperationID });
+
+                    context.SaveChanges();
+
+                    // ==========================================
+                    // ДОБАВЛЕНИЕ ИСТОРИИ (Строго в конце)
+                    // ==========================================
+                    if (_isNew)
+                    {
+                        AddHistory(context, personToSave, "Призыв");
+                        AddHistory(context, personToSave, "Назначение на должность");
+                    }
+                    else
+                    {
+                        if (prevRankId != personToSave.RankID)
+                            AddHistory(context, personToSave, "Присвоение звания");
+                        if (prevPosition != personToSave.Position)
+                            AddHistory(context, personToSave, "Назначение на должность");
+                    }
+                }
+
+                if (newPosition == "Командир роты" && generatedLogin != null)
+                    MessageBox.Show($"Аккаунт командира готов!\nЛогин: {generatedLogin}\nПароль: {generatedPassword}", "Успех");
+
+                this.DialogResult = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Произошла ошибка:\n" + ex.Message, "Ошибка");
+            }
         }
 
         private void AddHistory(Military_districtEntities context, Personnel person, string changeType)
         {
-            var historyEntry = new RankHistory
+            var allNumbers = context.RankHistory.Where(h => h.OrderNumber.StartsWith("Приказ №")).Select(h => h.OrderNumber).ToList()
+                                    .Select(s => { int num; return int.TryParse(s.Replace("Приказ №", "").Trim(), out num) ? num : 0; }).ToList();
+            int nextNumber = (allNumbers.Any() ? allNumbers.Max() : 0) + 1;
+
+            context.RankHistory.Add(new RankHistory
             {
                 ServicemanID = person.ServicemanID,
                 RankID = person.RankID,
                 Position = person.Position,
                 ChangeType = changeType,
-                OrderNumber = "Приказ №" + new Random().Next(1, 1000).ToString(),
+                OrderNumber = "Приказ №" + nextNumber,
                 ChangeDate = DateTime.Now
-            };
-            context.RankHistory.Add(historyEntry);
+            });
             context.SaveChanges();
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e)
-        {
-            this.DialogResult = false;
-        }
+        private void Cancel_Click(object sender, RoutedEventArgs e) => this.DialogResult = false;
     }
 }

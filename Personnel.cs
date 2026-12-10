@@ -20,6 +20,7 @@ namespace MilitaryDistrict
             this.PersonnelAwards = new HashSet<PersonnelAwards>();
             this.PersonnelCombatParticipation = new HashSet<PersonnelCombatParticipation>();
             this.RankHistory = new HashSet<RankHistory>();
+            this.AppUsers = new HashSet<AppUsers>();
         }
     
         public int ServicemanID { get; set; }
@@ -31,6 +32,8 @@ namespace MilitaryDistrict
         public System.DateTime BirthDate { get; set; }
         public System.DateTime EnlistmentDate { get; set; }
         public int RankID { get; set; }
+        public string Status { get; set; }
+        public string DismissalReason { get; set; }
     
         public virtual Companies Companies { get; set; }
         public virtual Ranks Ranks { get; set; }
@@ -40,5 +43,7 @@ namespace MilitaryDistrict
         public virtual ICollection<PersonnelCombatParticipation> PersonnelCombatParticipation { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RankHistory> RankHistory { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AppUsers> AppUsers { get; set; }
     }
 }

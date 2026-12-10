@@ -10,5 +10,9 @@ namespace MilitaryDistrict
     internal class Manager
     {
         public static Frame MainFrame { get; set; }
+
+        public static string CurrentUserRole { get; set; }
+        public static int? CurrentUserCompanyID { get; set; }
+        public static string CurrentUserDisplayName { get; set; }
     }
 }
